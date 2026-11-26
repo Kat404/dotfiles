@@ -8,7 +8,9 @@
     "/home/josel/.config/opencode/tui-plugins/gentle-logo.tsx"
   ],
   "diffs": {
-    "wrap": "word"
+    "wrap": "word",
+    "view": "auto",
+    "single": false
   },
   "session": {
     "sidebar": "auto",
@@ -16,7 +18,8 @@
     "thinking": "hide",
     "markdown": "rendered",
     "grouping": "auto",
-    "verbosity": "low"
+    "verbosity": "medium",
+    "permissions": "autoaccept"
   },
   "animations": true,
   "tabs": {
@@ -28,14 +31,16 @@
   },
   "scroll": {
     "acceleration": true,
-    "speed": 4
+    "speed": 5
   },
   "attention": {
     "notifications": true,
     "sound": true,
-    "volume": 0.6
+    "volume": 0.7
   },
   "terminal": {
     "title": true
-  }
+  },
+  "mouse": true,
+  "highlights": false
 }
