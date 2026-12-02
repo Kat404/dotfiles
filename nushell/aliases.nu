@@ -1,31 +1,24 @@
 # Aliases para Nushell
 # ~/.config/nushell/aliases.nu
 
-# =============================================
-# 1.          COMANDOS DEL SISTEMA
-# =============================================
-# Actualización del sistema y utilidades básicas
-def update [] {                                           # <-- Actualizar todo el sistema y Flatpaks
+# ❯ Comandos del Sistema
+# => Actualización del sistema y utilidades básicas
+def update [] {                                              # <-- Actualizar todo el sistema y Flatpaks
   yay; flatpak update
 }
 def cleanup [] {                                             # <-- Limpia paquetes huérfanos
     sudo pacman -Rns (pacman -Qtdq)
 }
 alias mirrors = sudo-rs reflector --latest 30 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
-# ↳ Selecciona los 30 servidores https más actualizados, organizados por velocidad de descarga, reescribe en pacman.d/mirrorlist ↲
 alias grubup = sudo-rs grub-mkconfig -o /boot/grub/grub.cfg  # <-- Actualiza las configuraciones del GRUB
 alias fsh = fastfetch                                        # <-- Yo Angelo 
 alias salir = exit                                           # <-- Sácame de aquí
 alias cls = clear                                            # <-- Limpia, limpia
 alias bankai = rm -r                                         # <-- Yokoso
 alias Bankai = sudo rm -r                                    # <-- Root Yokoso
-# alias sudo = sudo-rs                                       # <-- Ferris Sudo
-# alias sudoedit = sudo-rs -e                                # <-- Ferris editando...
 
-# =============================================
-# 2.        NAVEGACIÓN DE DIRECTORIOS
-# =============================================
-# Comandos para moverse entre directorios
+# ❯ Navegación entre Directorios
+# => Comandos para moverse entre directorios
 alias ir = cd                      # <-- Llévame a casa
 # def irc [] {                     # <-- Ir al home y limpiar consola
 #   clear; cd
@@ -37,19 +30,15 @@ alias .... = cd ../../..           # <-- Subir tres niveles de directorio
 alias ..... = cd ../../../..       # <-- Subir cuatro niveles de directorio
 alias ...... = cd ../../../../..   # <-- Subir cinco niveles de directorio
 
-# =============================================
-# 3.             COMANDOS LS
-# =============================================
-# eza >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ls 
+# ❯ Comandos de 'ls'
+# => eza >>>>>>> ls 
 alias l = ls  # <-- Listar directorios y archivos
 alias x = eza --classify=auto --color=always --group-directories-first --sort=extension -A --icons=always  # <-- Listar carpetas y archivos (contando ocultos) con eza
 alias xa = eza -a -f --color=always --icons=always                                                         # <-- Listar archivos ocultos con eza
 alias xl = eza -l --tree --level=2 --color=always --group-directories-first --icons=always                 # <-- Listado en tree (sin ocultos) con eza
 
-# =============================================
-# 4.     HERRAMIENTAS Y ACCESOS DIRECTOS
-# =============================================
-# Accesos rápidos a herramientas externas
+# ❯ Herramientas y Accesos Directos
+# => Accesos rápidos a herramientas externas
 alias icat = kitten icat  # <-- Visor rápida y nativo de imágenes usando la terminal de Kitty
 alias tub = pipes-rs      # <-- Generación fantástica y atractiva de tuberías (usando Pipes-RS) en la terminal
 alias py = python3        # <-- Uso rápido de 'python3'
@@ -81,17 +70,9 @@ def --env fzd [] {        # <-- 'cd' inteligente: fzf + fd + eza
         cd $folder
     }
 }
-# alias postgrestart = sudo systemctl start postgresql # <-- Inicializar PostgreSQL
-# alias postgrestop = sudo systemctl stop postgresql   # <-- Detener PostgreSQL
-# alias mariastart = sudo systemctl start mariadb      # <-- Inicializar MariaDB
-# alias mariastop = sudo systemctl stop mariadb        # <-- Detener MariaDB
-# alias mariaenter = mariadb -u root -p                # <-- Entrar a MariaDB como root
-# alias mariadeventer = mariadb -u dev -p              # <-- Entrar a MariaDB como dev
 
-# =============================================
-# 5.                 PODMAN
-# =============================================
-# ❯ Contenedores
+# ❯ Podman
+# => Contenedores
 
 def psa [] {  # <-- Lista todos los contenedores (activos e inactivos)
     let raw = (^podman ps -a --format json)
@@ -130,7 +111,7 @@ def ps [] {  # <-- Lista solo los contenedores activos
     }
 }
 
-# ❯ Imágenes
+# => Imágenes
 
 def pi [] {  # <-- Lista las imágenes locales estructuradas
     let raw = (^podman images --format json)
@@ -151,7 +132,7 @@ def pi [] {  # <-- Lista las imágenes locales estructuradas
     }
 }
 
-# ❯ Redes & Volúmenes
+# => Redes & Volúmenes
 
 def pnet [] {  # <-- Lista redes virtuales
     let raw = (^podman network ls --format json)
@@ -172,7 +153,7 @@ def pvol [] {  # <-- Lista volúmenes locales
     | rename nombre driver ruta
 }
 
-# ❯ Utilidades Avanzadas 0_<
+# => Utilidades Avanzadas 0_<
 
 def pinspect [target: string] {  # <-- Inspecciona un contenedor y devuelve un récord
     ^podman inspect $target | from json | get 0
@@ -183,10 +164,8 @@ def pclean [] {                  # <-- Limpieza total con confirmación explíci
     print "Purga completada. Tu sistema está limpio."
 }
 
-# =============================================
-# 6.          MANEJO DE ARCHIVOS
-# =============================================
-# Comandos para manipulación de archivos
+# ❯ Manejo de Archivos
+# => Comandos para manipulación de archivos
 alias tarnow = tar -acvf   # <-- Crear un archivo .tar usando comprensión automática
 def untar [file: path] {   # <-- Descomprimir un .tar y borrarlo
     if not ($file | path exists) {
@@ -207,10 +186,8 @@ alias ungz = gunzip        # <-- Descomprimir archivos .gz
 alias wget = wget -c       # <-- Continuar descargas interrumpidas automáticamente
 alias zipnow = 7z a        # <-- Crear un archivo .7z usando 7zip
 
-# =============================================
-# 7.                 GIT
-# =============================================
-# Aliases/shortcuts para un workflow más fluido usando git
+# ❯ Git
+# => Aliases/shortcuts para un workflow más fluido usando git
 alias gi = git init                # <-- Inicializar un nuevo repositorio Git
 alias gs = git status              # <-- Ver el estado del repositorio
 alias gsx = gstat                  # <-- Git Status organizado por Nu
@@ -239,10 +216,8 @@ def g-dual [user: string, repo: string] {   # <-- Configuración Dual Push para 
     git remote -v
 }
 
-# =============================================
-# 8.             RUST Y CARGO
-# =============================================
-# Aliases/shortcuts para un workflow más fluido usando Rust & Cargo
+# ❯ Rust & Cargo
+# => Aliases/shortcuts para un workflow más fluido usando Rust & Cargo
 
 # --- Creación y Comprobación ---
 # alias cn = cargo new        # <-- Crear un nuevo proyecto (binario)
