@@ -35,9 +35,9 @@ text_color = "#cdd6f4"
 text_light = "#313244"
 
 [username]
-style_user = 'os'
-style_root = 'os_admin'
-format = '[]($style)[  josel](bg:$style fg:text_color)[]($style)'
+style_user = "os"
+style_root = "os_admin"
+format = "[]($style)[  josel](bg:$style fg:text_color)[]($style)"
 disabled = false
 show_always = true
 
@@ -47,22 +47,24 @@ error_symbol = "[󰍟](fg:red)"
 
 [directory]
 format = " [](fg:directory)[  $path ]($style)[$read_only]($read_only_style)[](fg:directory)"
+repo_root_format = " [](fg:directory)[  ]($style)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path ]($style)[$read_only]($read_only_style)[](fg:directory)"
 truncation_length = 3
 style = "fg:text_color bg:directory"
 read_only_style = "fg:text_color bg:directory"
 before_repo_root_style = "fg:text_color bg:directory"
+repo_root_style = "bold fg:text_color bg:directory"
 truncation_symbol = "…/"
-truncate_to_repo = true
-read_only ="  "
+truncate_to_repo = false
+read_only = " "
 
 [directory.substitutions]
-"Escritorio" = "  "
-"Documentos" = "  "
-"Descargas" = "  "
-"Música" = " 󰎈"
-"Imágenes" = "  "
-"Vídeos" = "  "
-"Proyectos" = " 󰊤 "
+"Escritorio" = " "
+"Documentos" = " "
+"Descargas" = " "
+"Música" = "󰎈"
+"Imágenes" = " "
+"Vídeos" = " "
+"Proyectos" = "󰊤 "
 
 [time]
 disabled = false
@@ -80,7 +82,7 @@ format = " [](fg:git)[$symbol$branch](fg:text_light bg:git)[](fg:git)"
 symbol = " "
 
 [git_status]
-format = '([ ](fg:git_status)[ $all_status$ahead_behind ]($style)[](fg:git_status))'
+format = "([ ](fg:git_status)[ $all_status$ahead_behind ]($style)[](fg:git_status))"
 style = "fg:text_light bg:git_status"
 
 # [docker_context]
