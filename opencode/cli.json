@@ -4,9 +4,6 @@
     "name": "dark-mocha",
     "mode": "system"
   },
-  "plugins": [
-    "/home/josel/.config/opencode/tui-plugins/gentle-logo.tsx"
-  ],
   "diffs": {
     "wrap": "word",
     "view": "auto",
@@ -18,8 +15,9 @@
     "thinking": "hide",
     "markdown": "rendered",
     "grouping": "auto",
-    "verbosity": "medium",
-    "permissions": "autoaccept"
+    "verbosity": "high",
+    "permissions": "autoaccept",
+    "footer_cost": false
   },
   "animations": true,
   "tabs": {
@@ -39,7 +37,8 @@
     "volume": 0.7
   },
   "terminal": {
-    "title": true
+    "title": true,
+    "spinner": "auto"
   },
   "mouse": true,
   "highlights": false

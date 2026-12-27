@@ -1,7 +1,7 @@
 # env.nu
 #
 # Installed by:
-# version = "0.116.1"
+# version = "0.118.0"
 #
 # ~/.config/nushell/env.nu
 
@@ -9,7 +9,6 @@
 $env.EDITOR = "helix"
 $env.VISUAL = "helix"
 $env.OPENCODE_DISABLE_LSP_DOWNLOAD = "true"
-$env.OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS = "true"
 # }
 
 # ❯ Integración de Herramientas Externas (FZF & Caparace) {
@@ -34,28 +33,17 @@ zoxide init nushell | save -f ~/.zoxide.nu
 # ❯ Variables de Runtime & Lenguajes {
 $env.PNPM_HOME = $"($env.HOME)/.local/share/pnpm"
 $env.CARGO_HOME = $"($env.HOME)/.cargo"
-$env.LOCAL_HOME = $"($env.HOME)/.local/bin"
-$env.GHCUP_HOME = $"($env.HOME)/.ghcup/bin"
-$env.CABAL_HOME = $"($env.HOME)/.cabal/bin"
 # }
 
 # ❯ Gestión 'Awesome' del PATH >_< {
-let binary_paths = [
-    $"($env.PNPM_HOME)/bin"
-    $"($env.CARGO_HOME)/bin"
-    $env.LOCAL_HOME
-    $env.GHCUP_HOME
-    $env.CABAL_HOME
-]
+use std/util "path add"
 
-$env.PATH = (
-    $env.PATH 
-    | split row (char esep) 
-    | prepend $binary_paths 
-    | uniq
-)
+path add ($env.PNPM_HOME | path join "bin") ($env.CARGO_HOME | path join "bin") ($env.HOME | path join ".local" "bin")
 
-# ❯ Vite+ (https://viteplus.dev) 
+# Vite+ (https://viteplus.dev) 
 source ~/.config/vite-plus/env.nu
+
+# Normaliza rutas con ~ literal (Vite+) y evita duplicados en shells anidadas
+$env.PATH = ($env.PATH | path expand --no-symlink | uniq)
 
 # }

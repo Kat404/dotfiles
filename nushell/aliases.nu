@@ -7,7 +7,13 @@ def update [] {                                              # <-- Actualizar to
   yay; flatpak update
 }
 def cleanup [] {                                             # <-- Limpia paquetes huérfanos
-    sudo pacman -Rns (pacman -Qtdq)
+    let result = (^pacman -Qtdq | complete)
+    let pkgs = ($result.stdout | lines | where { $in != "" })
+    if ($pkgs | is-empty) {
+        print "No hay paquetes huérfanos."
+        return
+    }
+    ^sudo pacman -Rns ...$pkgs
 }
 alias mirrors = sudo-rs reflector --latest 30 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
 alias grubup = sudo-rs grub-mkconfig -o /boot/grub/grub.cfg  # <-- Actualiza las configuraciones del GRUB
@@ -93,7 +99,7 @@ def psa [] {  # <-- Lista todos los contenedores (activos e inactivos)
         }
     }
 }
-def ps [] {  # <-- Lista solo los contenedores activos
+def podps [] {  # <-- Lista solo los contenedores activos
     let raw = (^podman ps --format json)
     if ($raw | is-empty) { return [] }
 
@@ -202,7 +208,7 @@ alias gp = git pull                # <-- Traer cambios desde el repositorio remo
 alias gP = git push                # <-- Subir cambios al repositorio remoto
 alias lg = lazygit                 # <-- Uso rápido de 'lazygit'
 def gcl [] {                       # <-- Configuración de Git en forma tabular
-  git config --list | lines | split column '=' key value
+  git config --list | lines | parse "{key}={value}"
 }
 def g-dual [user: string, repo: string] {   # <-- Configuración Dual Push para GitHub & Codeberg
     let gh = $"git@github.com:($user)/($repo).git"
